@@ -1,6 +1,6 @@
 # Funny Terminal
 
-Cross-platform Python background app that plays the hardcoded `faaah.mp3` whenever Return/Enter is pressed while a terminal, VS Code, Cursor, Windsurf, or another known terminal host is foreground.
+Cross-platform Python background app that plays a sound whenever Return/Enter is pressed while a terminal, VS Code, Cursor, Windsurf, or another known terminal host is foreground.
 
 ## Setup
 
@@ -9,11 +9,13 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-The sound path is hardcoded in `funny_terminal.py`:
+The default sound path is hardcoded in `funny_terminal.py`:
 
 ```text
 ./faaah.mp3
 ```
+
+You can change the active sound and volume from the tray/menu-bar icon. The selected sound and volume are saved locally in `funny-terminal-config.json`.
 
 ## Run
 
@@ -51,6 +53,26 @@ On Windows PowerShell:
 ```
 
 Logs are written to `funny-terminal.log`.
+
+## Tray Controls
+
+When running normally or with `--daemon`, Funny Terminal adds a tray/menu-bar icon:
+
+- macOS: top-right menu bar.
+- Windows: notification area, possibly inside the lower-right overflow arrow.
+- Linux: desktop tray/status area when supported by the desktop environment.
+
+The menu includes:
+
+- `Change Sound...`
+- `Reset to Bundled Sound`
+- `Volume Down`
+- `Volume Up`
+- volume presets from muted to 100%
+- `Test Sound`
+- `Quit Funny Terminal`
+
+Use `--no-tray` for headless/terminal-only mode.
 
 ## Platform Notes
 
